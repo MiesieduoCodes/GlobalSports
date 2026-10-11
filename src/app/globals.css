@@ -383,16 +383,10 @@ nav {
   /* Hero Background Image */
   .hero-bg-image {
     @apply absolute inset-0 pointer-events-none;
-    background-image: url('/images/hero-bg.jpg');
+    background-image: url('/a_put_them_in_a_stadiu.png');
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
-  }
-
-  /* Fallback for missing image */
-  .hero-bg-image::before {
-    content: '';
-    @apply absolute inset-0 bg-gradient-to-br from-vnavy via-vnavy-mid to-vnavy;
   }
 
   /* Football Theme Styles */

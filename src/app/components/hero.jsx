@@ -75,6 +75,7 @@ const Hero = () => {
       <div className="absolute inset-0">
         <div className="hero-bg-image" />
         <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/60 to-black/80" />
+        <div className="absolute inset-0 bg-vsky/15" />
       </div>
 
       {/* Football Doodles - Background Elements */}
