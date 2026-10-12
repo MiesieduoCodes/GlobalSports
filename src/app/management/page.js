@@ -38,6 +38,13 @@ const translations = {
         initials: "BS",
         image: "/images/IMG-20260324-WA0050.jpg",
         bio: "Translates the founder's vision into actionable long-term plans and growth roadmaps for the club."
+      },
+      {
+        role: "Club Secretary & Creative Media Director",
+        name: "Marvellous Amajor",
+        initials: "MA",
+        image: "/images/WhatsApp_Image_2026-10-12_at_11.33.59_AM-removebg-preview.png",
+        bio: "Coordinates the club's administration and official communications, while shaping its creative media and sharing the club's story with supporters."
       }
     ],
     lineupEyebrow: "Matchday Lineup",
@@ -46,8 +53,16 @@ const translations = {
     subsTitle: "Substitutes",
     staffTitle: "Coaching Staff",
     staff: [
-      "Bernard Cyriaque Erokotan — Head Coach",
-      "Sunday Jerimoyamoh — Assistant Coach"
+      {
+        name: "Bernard Cyriaque Erokotan",
+        role: "Head Coach",
+        image: "/images/WhatsApp_Image_2026-10-12_at_2.01.27_PM-removebg-preview.png"
+      },
+      {
+        name: "Mazhikenov Alibek",
+        role: "Assistant Coach",
+        image: "/images/WhatsApp_Image_2026-10-12_at_1.48.25_PM-removebg-preview.png"
+      }
     ]
   },
   ru: {
@@ -61,7 +76,8 @@ const translations = {
       { role: "Спортивный директор", name: "Онтанва Луис", initials: "OL", image: "/images/IMG_3656.JPG-removebg-preview.png", bio: "Отвечает за техническую структуру клуба — от первой команды до академии." },
       { role: "Тренер-ассистент", name: "Санди Джеримойамо", initials: "SJ", bio: "Поддерживает главного тренера в подготовке тренировок и анализе соперников." },
       { role: "Менеджер по развитию бизнеса", name: "Ауду Эммануэль Каз", initials: "AK", bio: "Руководит коммерческой стратегией клуба и развитием бренда." },
-      { role: "Стратегический менеджер", name: "Барий А Сануси", initials: "BS", image: "/images/IMG-20260324-WA0050.jpg", bio: "Переводит видение основателя в конкретные долгосрочные планы." }
+      { role: "Стратегический менеджер", name: "Барий А Сануси", initials: "BS", image: "/images/IMG-20260324-WA0050.jpg", bio: "Переводит видение основателя в конкретные долгосрочные планы." },
+      { role: "Секретарь клуба и директор по креативным медиа", name: "Marvellous Amajor", initials: "MA", image: "/images/WhatsApp_Image_2026-10-12_at_1.48.25_PM-removebg-preview.png", bio: "Координирует административную работу и официальные коммуникации клуба, а также отвечает за креативные медиа и рассказывает историю клуба болельщикам." }
     ],
     lineupEyebrow: "Состав на матч",
     lineupTitle: "Стартовый состав — как бы мы ни играли.",
@@ -69,8 +85,16 @@ const translations = {
     subsTitle: "Запасные",
     staffTitle: "Тренерский штаб",
     staff: [
-      "Бернард Сириак Эрокотан — Главный тренер",
-      "Санди Джеримойамо — Тренер-ассистент"
+      {
+        name: "Бернард Сириак Эрокотан",
+        role: "Главный тренер",
+        image: "/images/WhatsApp_Image_2026-10-12_at_2.01.27_PM-removebg-preview.png"
+      },
+      {
+        name: "Мажикенов Алибек",
+        role: "Тренер-ассистент",
+        image: "/images/WhatsApp_Image_2026-10-12_at_11.33.59_AM-removebg-preview.png"
+      }
     ]
   }
 };
@@ -161,24 +185,43 @@ export default function ManagementPage() {
 
           <LineupPitch formation={LINEUP.formation} starters={LINEUP.starters} language={language} />
 
-          <div className="grid grid-cols-1 lg:grid-cols-[2fr_1fr] gap-10 mt-10">
-            <div>
-              <div className="font-barlow-condensed font-bold text-[11px] tracking-[2px] uppercase text-vsky mb-4">{t.subsTitle}</div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3">
-                {LINEUP.subs.map((s) => (
-                  <BenchPlayer key={s.num} num={s.num} pos={s.pos} language={language} />
-                ))}
-              </div>
+          <div className="mt-10">
+            <div className="font-barlow-condensed font-bold text-[11px] tracking-[2px] uppercase text-vsky mb-4">{t.subsTitle}</div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3">
+              {LINEUP.subs.map((s) => (
+                <BenchPlayer key={s.num} num={s.num} pos={s.pos} language={language} />
+              ))}
             </div>
-            <div>
-              <div className="font-barlow-condensed font-bold text-[11px] tracking-[2px] uppercase text-vsky mb-4">{t.staffTitle}</div>
-              <div className="flex flex-col gap-2">
-                {t.staff.map((s, i) => (
-                  <div key={i} className="bg-vnavy-card border border-white/5 rounded-[8px] px-4 py-3 text-sm font-barlow-condensed text-vwhite">
-                    {s}
+          </div>
+
+          <div className="mt-14">
+            <div className="font-barlow-condensed font-bold text-[11px] tracking-[2px] uppercase text-vsky mb-5">{t.staffTitle}</div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 max-w-[900px]">
+              {t.staff.map((coach, i) => (
+                <motion.div
+                  key={coach.name}
+                  initial={{ opacity: 0, y: 18 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: i * 0.08 }}
+                  className="group overflow-hidden rounded-[16px] border border-white/10 bg-vnavy-card transition-colors hover:border-vgold/40"
+                >
+                  <div className="relative flex h-64 items-end justify-center overflow-hidden bg-gradient-to-br from-vnavy-mid via-vnavy to-vgold/10">
+                    <div className="absolute inset-0 opacity-20 [background-image:linear-gradient(135deg,transparent_45%,rgba(255,255,255,0.08)_45%,rgba(255,255,255,0.08)_46%,transparent_46%)]" />
+                    <img
+                      src={coach.image}
+                      alt={coach.name}
+                      className="relative z-10 h-full max-w-full object-contain object-bottom transition-transform duration-300 group-hover:scale-[1.04]"
+                    />
                   </div>
-                ))}
-              </div>
+                  <div className="p-5">
+                    <div className="mb-2 inline-flex rounded-full border border-vgold/30 bg-vgold/10 px-3 py-1 font-barlow-condensed text-[10px] font-bold uppercase tracking-[1.8px] text-vgold">
+                      {coach.role}
+                    </div>
+                    <h3 className="font-bebas text-2xl tracking-[1px] text-vwhite">{coach.name}</h3>
+                  </div>
+                </motion.div>
+              ))}
             </div>
           </div>
         </div>
