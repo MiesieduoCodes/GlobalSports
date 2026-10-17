@@ -9,7 +9,7 @@ import { Goal, Trophy, Target, Users, Circle, Zap, Star, Heart, Hexagon, Triangl
 const translations = {
   en: {
     badge: "Almaty, Kazakhstan · Founded 2017",
-    title: "Many nations.",
+    title: "Different nations.",
     titleAccent: "One Club.",
     subtitle: "Founded in 2017 by Veria Lawrence Ebiks, VE-GlobalSportFC is one of the fastest-rising football organisations in Kazakhstan — a first team built to compete now, and an academy built to compete for the next twenty years.",
     btnPrimary: "VIEW MATCHES",
