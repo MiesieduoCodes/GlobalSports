@@ -19,13 +19,6 @@ const translations = {
         bio: "The driving force behind VE-GlobalSportFC, Veria Lawrence Ebiks founded the club with a singular conviction: that world-class football could and should thrive in Almaty, Kazakhstan."
       },
       {
-        role: "Sporting Director",
-        name: "Ontanwa Louis",
-        initials: "OL",
-        image: "/images/IMG_3656.JPG-removebg-preview.png",
-        bio: "Responsible for the club's technical structure — from first team to academy — building a cohesive playing identity that demands intensity, intelligence and creativity."
-      },
-      {
         role: "Business Development Manager",
         name: "Audu Emmanuel Kaz",
         initials: "AK",
@@ -73,7 +66,6 @@ const translations = {
     structure: [
       { role: "Президент и председатель", name: "Верия Лоуренс Эбикс", initials: "VE", image: "/images/IMG-20260324-WA0048.jpg-removebg-preview.png", bio: "Движущая сила VE-GlobalSportFC, Верия Лоуренс Эбикс основал клуб с твёрдым убеждением, что футбол мирового класса может и должен процветать в Алматы." },
       { role: "Главный тренер", name: "Бернард Сириак Эрокотан", initials: "BE", bio: "Отвечает за тактическую подготовку первой команды и подготовку к матчам." },
-      { role: "Спортивный директор", name: "Онтанва Луис", initials: "OL", image: "/images/IMG_3656.JPG-removebg-preview.png", bio: "Отвечает за техническую структуру клуба — от первой команды до академии." },
       { role: "Тренер-ассистент", name: "Санди Джеримойамо", initials: "SJ", bio: "Поддерживает главного тренера в подготовке тренировок и анализе соперников." },
       { role: "Менеджер по развитию бизнеса", name: "Ауду Эммануэль Каз", initials: "AK", bio: "Руководит коммерческой стратегией клуба и развитием бренда." },
       { role: "Стратегический менеджер", name: "Барий А Сануси", initials: "BS", image: "/images/IMG-20260324-WA0050.jpg", bio: "Переводит видение основателя в конкретные долгосрочные планы." },
