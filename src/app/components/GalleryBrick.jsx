@@ -46,7 +46,7 @@ async function loadGallery() {
   return [];
 }
 
-export default function GalleryBento({ language }) {
+export default function GalleryBrick({ language }) {
   const t = translations[language] || translations.en;
   const [items, setItems] = useState([]);
   const [page, setPage] = useState(0);

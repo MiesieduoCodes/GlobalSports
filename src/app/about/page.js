@@ -2,7 +2,7 @@
 
 import { useLanguage } from "@/app/context/LanguageContext";
 import Link from "next/link";
-import GalleryBento from "@/app/components/GalleryBento";
+import GalleryBrick from "@/app/components/GalleryBrick";
 
 const translations = {
   en: {
@@ -92,7 +92,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <GalleryBento language={language} />
+      <GalleryBrick language={language} />
 
       {/* Values Section */}
       <section className="section">
