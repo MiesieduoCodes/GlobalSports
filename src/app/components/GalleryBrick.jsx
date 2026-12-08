@@ -10,7 +10,7 @@ import {
   LOCAL_GALLERY_MANIFEST,
   fromFirestoreGallery,
   localGalleryItem,
-  layoutPage
+  layoutBricks
 } from "@/lib/media";
 
 const translations = {
@@ -61,9 +61,9 @@ export default function GalleryBrick({ language }) {
 
   const totalPages = Math.max(1, Math.ceil(items.length / GALLERY_PAGE_SIZE));
   const pageStart = page * GALLERY_PAGE_SIZE;
-  const tiles = useMemo(
-    () => layoutPage(items.slice(pageStart, pageStart + GALLERY_PAGE_SIZE), page),
-    [items, pageStart, page]
+  const rows = useMemo(
+    () => layoutBricks(items.slice(pageStart, pageStart + GALLERY_PAGE_SIZE)),
+    [items, pageStart]
   );
 
   // Warm the cache for the next page so switching feels instant
@@ -117,36 +117,40 @@ export default function GalleryBrick({ language }) {
         <AnimatePresence mode="wait">
           <motion.div
             key={page}
-            className="grid grid-cols-2 sm:grid-cols-4 grid-flow-dense gap-3 sm:gap-4 auto-rows-[150px] sm:auto-rows-[200px]"
+            className="flex flex-col gap-2 sm:gap-3"
             initial="hidden"
             animate="show"
             exit="exit"
             variants={{
               hidden: {},
-              show: { transition: { staggerChildren: 0.045 } },
+              show: { transition: { staggerChildren: 0.04 } },
               exit: { opacity: 0, transition: { duration: 0.2 } }
             }}
           >
-            {tiles.map(({ item, span }, i) => (
-              <motion.button
-                type="button"
-                key={item.id}
-                variants={{
-                  hidden: { opacity: 0, scale: 0.92, y: 16 },
-                  show: { opacity: 1, scale: 1, y: 0, transition: { type: "spring", stiffness: 240, damping: 24 } }
-                }}
-                onClick={() => setLightbox(pageStart + i)}
-                className={`${span} relative overflow-hidden rounded-xl border border-white/[0.06] hover:border-vgold/40 transition-colors duration-300 group bg-vnavy-card focus-visible:outline focus-visible:outline-2 focus-visible:outline-vgold`}
-                aria-label={item.caption || `${t.photo} ${pageStart + i + 1}`}
-              >
-                <img
-                  src={item.thumb}
-                  alt={item.caption || ""}
-                  loading={i < 4 ? "eager" : "lazy"}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-vnavy/50 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-              </motion.button>
+            {rows.map((row, r) => (
+              <div key={r} className="flex gap-2 sm:gap-3 h-[110px] sm:h-[180px] lg:h-[220px]">
+                {row.map(({ item, index, size }) => (
+                  <motion.button
+                    type="button"
+                    key={item.id}
+                    variants={{
+                      hidden: { opacity: 0, x: r % 2 ? 24 : -24 },
+                      show: { opacity: 1, x: 0, transition: { type: "spring", stiffness: 240, damping: 26 } }
+                    }}
+                    onClick={() => setLightbox(pageStart + index)}
+                    className={`${size === "half" ? "flex-[1]" : "flex-[2]"} min-w-0 relative overflow-hidden rounded-[4px] border border-white/[0.06] hover:border-vgold/40 transition-colors duration-300 group bg-vnavy-card focus-visible:outline focus-visible:outline-2 focus-visible:outline-vgold`}
+                    aria-label={item.caption || `${t.photo} ${pageStart + index + 1}`}
+                  >
+                    <img
+                      src={item.thumb}
+                      alt={item.caption || ""}
+                      loading={r < 2 ? "eager" : "lazy"}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-vnavy/50 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                  </motion.button>
+                ))}
+              </div>
             ))}
           </motion.div>
         </AnimatePresence>

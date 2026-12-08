@@ -4,7 +4,7 @@
 // are only what /admin → Gallery → "Import local media" uploads when those files are present
 // (public/gallery from the photo converter, public/videos) — both have been imported already.
 
-export const GALLERY_PAGE_SIZE = 12;
+export const GALLERY_PAGE_SIZE = 14;
 
 // Converted match photos (public/gallery is git-ignored; see .gitignore). Each entry:
 // { slug, source, width, height, orientation }
@@ -29,34 +29,32 @@ export const fromFirestoreGallery = (id, d) => ({
   storagePaths: d.storagePaths || []
 });
 
-// ---- Bento layouts ---------------------------------------------------------------------------
-// Each page of 12 uses one of these patterns (rotating per page) so the grid visibly rearranges.
-// Every pattern covers exactly 20 cells (1 big = 4, 2 tall, 3 wide, 6 small) of a 4-column grid.
-const SPANS = {
-  big: "col-span-2 row-span-2",
-  tall: "col-span-1 row-span-2",
-  wide: "col-span-2 row-span-1",
-  small: "col-span-1 row-span-1"
-};
-const PATTERNS = [
-  ["big", "small", "small", "tall", "wide", "small", "tall", "small", "wide", "small", "wide", "small"],
-  ["wide", "small", "tall", "small", "big", "small", "wide", "tall", "small", "small", "wide", "small"],
-  ["small", "tall", "big", "small", "wide", "small", "small", "wide", "tall", "small", "small", "wide"]
+// ---- Brick layout ----------------------------------------------------------------------------
+// Photos are laid like a running-bond brick wall: rows alternate between 3 full bricks and
+// half + full + full + half, so every other row is offset by half a brick. A page of 14 = 3+4+3+4.
+const ROW_SHAPES = [
+  ["full", "full", "full"],
+  ["half", "full", "full", "half"]
 ];
-const FITS = { tall: ["portrait"], wide: ["landscape"], big: ["landscape", "square"], small: [] };
+const FITS = { full: ["landscape", "square"], half: ["portrait", "square"] };
 
-// Place a page's photos into the page's pattern, putting portrait shots in tall tiles and
-// landscape shots in wide ones where possible.
-export function layoutPage(items, pageIndex) {
-  const pattern = PATTERNS[pageIndex % PATTERNS.length].slice(0, items.length);
-  const remaining = [...items];
-  return pattern.map((shape) => {
-    const wanted = FITS[shape];
-    let i = wanted.length ? remaining.findIndex((it) => wanted.includes(it.orientation)) : -1;
-    if (i === -1) i = 0;
-    const [item] = remaining.splice(i, 1);
-    return { item, shape, span: SPANS[shape] };
-  });
+// Split a page's photos into brick rows, putting portrait shots in the narrow half-bricks and
+// landscape shots in full bricks where possible. `index` is the photo's position within the page.
+export function layoutBricks(items) {
+  const remaining = items.map((item, index) => ({ item, index }));
+  const rows = [];
+  while (remaining.length) {
+    const shape = ROW_SHAPES[rows.length % ROW_SHAPES.length].slice(0, remaining.length);
+    rows.push(
+      shape.map((size) => {
+        let i = remaining.findIndex((r) => FITS[size].includes(r.item.orientation));
+        if (i === -1) i = 0;
+        const [brick] = remaining.splice(i, 1);
+        return { ...brick, size };
+      })
+    );
+  }
+  return rows;
 }
 
 // ---- Videos ----------------------------------------------------------------------------------
